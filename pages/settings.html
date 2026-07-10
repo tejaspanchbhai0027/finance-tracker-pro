@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Settings - Finance Tracker Pro">
+    <title>Settings - Finance Tracker Pro</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../index.html" class="navbar-brand">
+                <div class="navbar-logo">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span class="navbar-brand-text">Finance Tracker Pro</span>
+            </a>
+            <div class="navbar-nav">
+                <a href="dashboard.html" class="navbar-link">Dashboard</a>
+                <a href="transactions.html" class="navbar-link">Transactions</a>
+                <a href="budget.html" class="navbar-link">Budget</a>
+                <a href="reports.html" class="navbar-link">Reports</a>
+                <a href="charts.html" class="navbar-link">Charts</a>
+                <a href="statistics.html" class="navbar-link">Statistics</a>
+                <a href="settings.html" class="navbar-link active">Settings</a>
+            </div>
+            <div class="navbar-actions">
+                <div class="user-menu">
+                    <button class="btn btn-secondary btn-sm" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">User</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+                        <a href="settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span class="sidebar-title">Menu</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-nav-item">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+                <a href="transactions.html" class="sidebar-nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transactions
+                </a>
+                <a href="budget.html" class="sidebar-nav-item">
+                    <i class="fas fa-bullseye"></i>
+                    Budget
+                </a>
+                <a href="reports.html" class="sidebar-nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    Reports
+                </a>
+                <a href="charts.html" class="sidebar-nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Charts
+                </a>
+                <a href="statistics.html" class="sidebar-nav-item">
+                    <i class="fas fa-calculator"></i>
+                    Statistics
+                </a>
+                <a href="profile.html" class="sidebar-nav-item">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+                <a href="settings.html" class="sidebar-nav-item active">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Page Header -->
+            <div class="section-header" style="text-align: left; margin-bottom: var(--spacing-xl);">
+                <h1 style="margin-bottom: var(--spacing-sm);">Settings</h1>
+                <p style="color: var(--color-text-secondary); margin-bottom: 0;">Manage your application preferences</p>
+            </div>
+
+            <!-- Settings Sections -->
+            <div class="grid-2" style="gap: var(--spacing-lg);">
+                <!-- General Settings -->
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-sliders-h"></i>
+                            General Settings
+                        </h3>
+                    </div>
+                    <form id="generalSettingsForm">
+                        <div class="form-group">
+                            <label for="currency" class="form-label">Default Currency</label>
+                            <select id="currency" name="currency" class="form-control form-select">
+                                <option value="INR">₹ Indian Rupee (INR)</option>
+                                <option value="USD">$ US Dollar (USD)</option>
+                                <option value="EUR">€ Euro (EUR)</option>
+                                <option value="GBP">£ British Pound (GBP)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="language" class="form-label">Language</label>
+                            <select id="language" name="language" class="form-control form-select">
+                                <option value="en">English</option>
+                                <option value="hi">हिंदी (Hindi)</option>
+                                <option value="es">Español (Spanish)</option>
+                                <option value="fr">Français (French)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateFormat" class="form-label">Date Format</label>
+                            <select id="dateFormat" name="dateFormat" class="form-control form-select">
+                                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions form-actions-right">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Appearance Settings -->
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-palette"></i>
+                            Appearance
+                        </h3>
+                    </div>
+                    <form id="appearanceSettingsForm">
+                        <div class="form-group">
+                            <label for="theme" class="form-label">Theme</label>
+                            <select id="theme" name="theme" class="form-control form-select">
+                                <option value="light">Light Mode</option>
+                                <option value="dark">Dark Mode</option>
+                                <option value="auto">Auto (System)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Theme Preview</label>
+                            <div class="theme-preview">
+                                <div class="theme-preview-card light">
+                                    <div class="theme-preview-header"></div>
+                                    <div class="theme-preview-body"></div>
+                                </div>
+                                <div class="theme-preview-card dark">
+                                    <div class="theme-preview-header"></div>
+                                    <div class="theme-preview-body"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions form-actions-right">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                        </h3>
+                    </div>
+                    <form id="notificationSettingsForm">
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" id="emailNotifications" name="emailNotifications" class="form-check-input">
+                                <label for="emailNotifications" class="form-check-label">Email Notifications</label>
+                            </div>
+                            <small style="color: var(--color-text-secondary);">Receive email updates about your finances</small>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" id="budgetAlerts" name="budgetAlerts" class="form-check-input">
+                                <label for="budgetAlerts" class="form-check-label">Budget Alerts</label>
+                            </div>
+                            <small style="color: var(--color-text-secondary);">Get notified when approaching budget limits</small>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" id="weeklyReports" name="weeklyReports" class="form-check-input">
+                                <label for="weeklyReports" class="form-check-label">Weekly Reports</label>
+                            </div>
+                            <small style="color: var(--color-text-secondary);">Receive weekly financial summaries</small>
+                        </div>
+
+                        <div class="form-actions form-actions-right">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Data Management -->
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-database"></i>
+                            Data Management
+                        </h3>
+                    </div>
+                    <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                        <label class="form-label">Export Data</label>
+                        <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-sm);">Download all your financial data as a JSON file</p>
+                        <button type="button" class="btn btn-secondary" id="exportDataBtn">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                        <label class="form-label">Import Data</label>
+                        <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-sm);">Import financial data from a JSON file</p>
+                        <input type="file" id="importDataInput" accept=".json" style="display: none;">
+                        <button type="button" class="btn btn-secondary" id="importDataBtn">
+                            <i class="fas fa-upload"></i>
+                            Import Data
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Clear Data</label>
+                        <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-sm);">Permanently delete all your financial data</p>
+                        <button type="button" class="btn btn-danger" id="clearDataBtn">
+                            <i class="fas fa-trash"></i>
+                            Clear All Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="card" style="margin-top: var(--spacing-lg);">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        <i class="fas fa-shield-alt"></i>
+                        Security
+                    </h3>
+                </div>
+                <form id="securitySettingsForm">
+                    <div class="form-group">
+                        <label for="currentPassword" class="form-label">Current Password</label>
+                        <input type="password" id="currentPassword" name="currentPassword" class="form-control" placeholder="Enter current password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword" class="form-label">New Password</label>
+                        <input type="password" id="newPassword" name="newPassword" class="form-control" placeholder="Enter new password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm new password">
+                    </div>
+
+                    <div class="form-actions form-actions-right">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-key"></i>
+                            Change Password
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Delete Account -->
+            <div class="card" style="margin-top: var(--spacing-lg); border: 1px solid var(--color-danger);">
+                <div class="section-header">
+                    <h3 class="section-title" style="color: var(--color-danger);">
+                        <i class="fas fa-user-times"></i>
+                        Delete Account
+                    </h3>
+                </div>
+                <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-lg);">
+                    Permanently delete your account and all associated data. This action cannot be undone.
+                </p>
+                <button type="button" class="btn btn-danger" id="deleteAccountBtn">
+                    <i class="fas fa-trash"></i>
+                    Delete Account
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/validation.js"></script>
+    <script src="../js/settings.js"></script>
+    <script>
+        // Initialize settings page
+        document.addEventListener('DOMContentLoaded', function() {
+            initSettingsPage();
+        });
+    </script>
+</body>
+</html>

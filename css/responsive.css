@@ -1,0 +1,244 @@
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* ========================================
+   BREAKPOINTS
+   ======================================== */
+
+/* Extra Small Devices (phones, 320px and up) */
+@media (min-width: 320px) {
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    h1 {
+        font-size: var(--font-size-2xl);
+    }
+    
+    h2 {
+        font-size: var(--font-size-xl);
+    }
+    
+    main {
+        padding: var(--spacing-md);
+    }
+}
+
+/* Small Devices (landscape phones, 480px and up) */
+@media (min-width: 480px) {
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    main {
+        padding: var(--spacing-lg);
+    }
+}
+
+/* Medium Devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    .container {
+        padding: 0 var(--spacing-lg);
+    }
+    
+    h1 {
+        font-size: var(--font-size-3xl);
+    }
+    
+    main {
+        padding: var(--spacing-xl);
+    }
+    
+    /* Grid layouts for tablets */
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+    }
+    
+    .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-lg);
+    }
+}
+
+/* Large Devices (desktops, 1024px and up) */
+@media (min-width: 1024px) {
+    .container {
+        padding: 0 var(--spacing-xl);
+    }
+    
+    /* Grid layouts for desktops */
+    .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--spacing-lg);
+    }
+    
+    /* Flex layouts */
+    .flex-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .flex-between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+/* Extra Large Devices (large desktops, 1280px and up) */
+@media (min-width: 1280px) {
+    .container {
+        max-width: 1400px;
+    }
+}
+
+/* ========================================
+   MOBILE-SPECIFIC STYLES
+   ======================================== */
+
+@media (max-width: 767px) {
+    /* Hide elements on mobile */
+    .hide-mobile {
+        display: none !important;
+    }
+    
+    /* Stack flex containers on mobile */
+    .flex-row-mobile {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    /* Full width buttons on mobile */
+    .btn-full-mobile {
+        width: 100%;
+    }
+    
+    /* Adjust spacing for mobile */
+    main {
+        padding: var(--spacing-md);
+    }
+    
+    header {
+        padding: var(--spacing-md);
+    }
+    
+    footer {
+        padding: var(--spacing-md);
+    }
+    
+    /* Mobile navigation adjustments */
+    .nav-menu {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
+
+/* ========================================
+   TABLET-SPECIFIC STYLES
+   ======================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hide-tablet {
+        display: none !important;
+    }
+    
+    /* Adjust grid for tablet */
+    .grid-responsive {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ========================================
+   DESKTOP-SPECIFIC STYLES
+   ======================================== */
+
+@media (min-width: 1024px) {
+    .hide-desktop {
+        display: none !important;
+    }
+    
+    /* Full grid for desktop */
+    .grid-responsive {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+    /* Hide non-essential elements */
+    .no-print {
+        display: none !important;
+    }
+    
+    /* Adjust colors for print */
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    /* Remove shadows and backgrounds */
+    * {
+        box-shadow: none !important;
+        background: white !important;
+    }
+    
+    /* Ensure text is readable */
+    a {
+        text-decoration: underline;
+        color: black;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY - REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========================================
+   DARK MODE PREFERENCE
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+    /* Auto-switch to dark mode if user prefers it */
+    html:not([data-theme]) {
+        --color-background: #0F172A;
+        --color-card: #1E293B;
+        --color-text-dark: #F8FAFC;
+        --color-text-light: #0F172A;
+        --color-text-secondary: #94A3B8;
+        --color-border: #334155;
+        --color-hover: #334155;
+    }
+}
+
+/* ========================================
+   HIGH CONTRAST MODE
+   ======================================== */
+
+@media (prefers-contrast: high) {
+    :root {
+        --color-primary: #1E40AF;
+        --color-success: #15803D;
+        --color-danger: #B91C1C;
+        --color-warning: #B45309;
+        --color-border: #000000;
+    }
+}

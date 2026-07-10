@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profile - Finance Tracker Pro">
+    <title>Profile - Finance Tracker Pro</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../index.html" class="navbar-brand">
+                <div class="navbar-logo">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span class="navbar-brand-text">Finance Tracker Pro</span>
+            </a>
+            <div class="navbar-nav">
+                <a href="dashboard.html" class="navbar-link">Dashboard</a>
+                <a href="transactions.html" class="navbar-link">Transactions</a>
+                <a href="budget.html" class="navbar-link">Budget</a>
+                <a href="reports.html" class="navbar-link">Reports</a>
+                <a href="charts.html" class="navbar-link">Charts</a>
+                <a href="statistics.html" class="navbar-link">Statistics</a>
+                <a href="settings.html" class="navbar-link">Settings</a>
+            </div>
+            <div class="navbar-actions">
+                <div class="user-menu">
+                    <button class="btn btn-secondary btn-sm" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">User</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+                        <a href="settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span class="sidebar-title">Menu</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-nav-item">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+                <a href="transactions.html" class="sidebar-nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transactions
+                </a>
+                <a href="budget.html" class="sidebar-nav-item">
+                    <i class="fas fa-bullseye"></i>
+                    Budget
+                </a>
+                <a href="reports.html" class="sidebar-nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    Reports
+                </a>
+                <a href="charts.html" class="sidebar-nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Charts
+                </a>
+                <a href="statistics.html" class="sidebar-nav-item">
+                    <i class="fas fa-calculator"></i>
+                    Statistics
+                </a>
+                <a href="profile.html" class="sidebar-nav-item active">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+                <a href="settings.html" class="sidebar-nav-item">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Page Header -->
+            <div class="section-header" style="text-align: left; margin-bottom: var(--spacing-xl);">
+                <h1 style="margin-bottom: var(--spacing-sm);">My Profile</h1>
+                <p style="color: var(--color-text-secondary); margin-bottom: 0;">Manage your personal information</p>
+            </div>
+
+            <div class="grid-3" style="gap: var(--spacing-lg);">
+                <!-- Profile Card -->
+                <div class="card" style="text-align: center;">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="profileName" style="margin-bottom: var(--spacing-sm);">User Name</h3>
+                    <p id="profileEmail" style="color: var(--color-text-secondary); margin-bottom: var(--spacing-lg);">user@email.com</p>
+                    
+                    <div style="margin-bottom: var(--spacing-md);">
+                        <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--spacing-xs);">Member Since</div>
+                        <div id="memberSince" style="font-weight: var(--font-weight-semibold);">-</div>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary btn-sm" id="changeAvatarBtn">
+                        <i class="fas fa-camera"></i>
+                        Change Avatar
+                    </button>
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                </div>
+
+                <!-- Account Statistics -->
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">Account Statistics</h3>
+                    </div>
+                    <div style="margin-bottom: var(--spacing-md);">
+                        <div class="flex-between" style="margin-bottom: var(--spacing-xs);">
+                            <span style="color: var(--color-text-secondary);">Total Transactions</span>
+                            <span id="totalTransactions" style="font-weight: var(--font-weight-semibold);">0</span>
+                        </div>
+                        <div class="flex-between" style="margin-bottom: var(--spacing-xs);">
+                            <span style="color: var(--color-text-secondary);">Total Budgets</span>
+                            <span id="totalBudgets" style="font-weight: var(--font-weight-semibold);">0</span>
+                        </div>
+                        <div class="flex-between">
+                            <span style="color: var(--color-text-secondary);">Account Age</span>
+                            <span id="accountAge" style="font-weight: var(--font-weight-semibold);">0 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">Quick Actions</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+                        <a href="settings.html" class="btn btn-secondary btn-sm" style="text-align: center;">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                        <a href="transactions.html" class="btn btn-secondary btn-sm" style="text-align: center;">
+                            <i class="fas fa-exchange-alt"></i>
+                            Transactions
+                        </a>
+                        <a href="reports.html" class="btn btn-secondary btn-sm" style="text-align: center;">
+                            <i class="fas fa-chart-bar"></i>
+                            Reports
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Information Form -->
+            <div class="card" style="margin-top: var(--spacing-lg);">
+                <div class="section-header">
+                    <h3 class="section-title">Personal Information</h3>
+                </div>
+                <form id="profileForm">
+                    <div class="form-row form-row-2">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label required">First Name</label>
+                            <input type="text" id="firstName" name="firstName" class="form-control" placeholder="First name" required>
+                            <span class="form-error" id="firstNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName" class="form-label required">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Last name" required>
+                            <span class="form-error" id="lastNameError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label required">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Email address" required disabled>
+                        <small style="color: var(--color-text-secondary);">Email cannot be changed</small>
+                        <span class="form-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="Phone number (optional)">
+                        <span class="form-error" id="phoneError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio" class="form-label">Bio</label>
+                        <textarea id="bio" name="bio" class="form-control form-textarea" placeholder="Tell us about yourself..." rows="3"></textarea>
+                        <span class="form-error" id="bioError"></span>
+                    </div>
+
+                    <div class="form-actions form-actions-right">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/validation.js"></script>
+    <script src="../js/profile.js"></script>
+    <script>
+        // Initialize profile page
+        document.addEventListener('DOMContentLoaded', function() {
+            initProfilePage();
+        });
+    </script>
+</body>
+</html>

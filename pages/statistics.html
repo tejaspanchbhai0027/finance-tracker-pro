@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Statistics - Finance Tracker Pro">
+    <title>Statistics - Finance Tracker Pro</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../index.html" class="navbar-brand">
+                <div class="navbar-logo">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span class="navbar-brand-text">Finance Tracker Pro</span>
+            </a>
+            <div class="navbar-nav">
+                <a href="dashboard.html" class="navbar-link">Dashboard</a>
+                <a href="transactions.html" class="navbar-link">Transactions</a>
+                <a href="budget.html" class="navbar-link">Budget</a>
+                <a href="reports.html" class="navbar-link">Reports</a>
+                <a href="charts.html" class="navbar-link">Charts</a>
+                <a href="statistics.html" class="navbar-link active">Statistics</a>
+            </div>
+            <div class="navbar-actions">
+                <div class="user-menu">
+                    <button class="btn btn-secondary btn-sm" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">User</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+                        <a href="settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span class="sidebar-title">Menu</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-nav-item">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+                <a href="transactions.html" class="sidebar-nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transactions
+                </a>
+                <a href="budget.html" class="sidebar-nav-item">
+                    <i class="fas fa-bullseye"></i>
+                    Budget
+                </a>
+                <a href="reports.html" class="sidebar-nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    Reports
+                </a>
+                <a href="charts.html" class="sidebar-nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Charts
+                </a>
+                <a href="statistics.html" class="sidebar-nav-item active">
+                    <i class="fas fa-calculator"></i>
+                    Statistics
+                </a>
+                <a href="profile.html" class="sidebar-nav-item">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+                <a href="settings.html" class="sidebar-nav-item">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Page Header -->
+            <div class="section-header" style="text-align: left; margin-bottom: var(--spacing-xl);">
+                <h1 style="margin-bottom: var(--spacing-sm);">Financial Statistics</h1>
+                <p style="color: var(--color-text-secondary); margin-bottom: 0;">Advanced analytics and insights about your finances</p>
+            </div>
+
+            <!-- Statistics Filters -->
+            <div class="card" style="margin-bottom: var(--spacing-lg);">
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label for="statsPeriod" class="form-label">Time Period</label>
+                        <select id="statsPeriod" class="form-control form-select">
+                            <option value="week">This Week</option>
+                            <option value="month" selected>This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="statsCategory" class="form-label">Category</label>
+                        <select id="statsCategory" class="form-control form-select">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="statsType" class="form-label">Transaction Type</label>
+                        <select id="statsType" class="form-control form-select">
+                            <option value="">All Types</option>
+                            <option value="income">Income Only</option>
+                            <option value="expense">Expense Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" id="updateStatsBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        Update Statistics
+                    </button>
+                    <button class="btn btn-secondary" id="exportStatsBtn">
+                        <i class="fas fa-download"></i>
+                        Export Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overview Statistics -->
+            <div class="stats-grid" style="margin-bottom: var(--spacing-xl);">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon primary">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="avgDailySpending">₹0</div>
+                    <div class="stat-card-label">Avg Daily Spending</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon success">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="medianSpending">₹0</div>
+                    <div class="stat-card-label">Median Spending</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon warning">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="stdDeviation">₹0</div>
+                    <div class="stat-card-label">Std Deviation Spending</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon danger">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="highestTransaction">₹0</div>
+                    <div class="stat-card-label">Highest Transaction</div>
+                </div>
+            </div>
+
+            <!-- Detailed Statistics -->
+            <div class="grid-2" style="gap: var(--spacing-lg); margin-bottom: var(--spacing-xl);">
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">Spending Patterns</h3>
+                    </div>
+                    <div id="spendingPatterns">
+                        <!-- Spending patterns will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">Category Statistics</h3>
+                    </div>
+                    <div id="categoryStats">
+                        <!-- Category statistics will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trend Analysis -->
+            <div class="card" style="margin-bottom: var(--spacing-xl);">
+                <div class="section-header">
+                    <h3 class="section-title">Trend Analysis</h3>
+                </div>
+                <div id="trendAnalysis">
+                    <!-- Trend analysis will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Insights -->
+            <div class="card">
+                <div class="section-header">
+                    <h3 class="section-title">Financial Insights</h3>
+                </div>
+                <div id="financialInsights">
+                    <!-- Financial insights will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/statistics.js"></script>
+    <script>
+        // Initialize statistics page
+        document.addEventListener('DOMContentLoaded', function() {
+            initStatisticsPage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard - Finance Tracker Pro">
+    <title>Dashboard - Finance Tracker Pro</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/tables.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../index.html" class="navbar-brand">
+                <div class="navbar-logo">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span class="navbar-brand-text">Finance Tracker Pro</span>
+            </a>
+            <div class="navbar-nav">
+                <a href="dashboard.html" class="navbar-link active">Dashboard</a>
+                <a href="transactions.html" class="navbar-link">Transactions</a>
+                <a href="budget.html" class="navbar-link">Budget</a>
+                <a href="reports.html" class="navbar-link">Reports</a>
+            </div>
+            <div class="navbar-actions">
+                <div class="user-menu">
+                    <button class="btn btn-secondary btn-sm" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">User</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+                        <a href="settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span class="sidebar-title">Menu</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-nav-item active">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+                <a href="transactions.html" class="sidebar-nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transactions
+                </a>
+                <a href="budget.html" class="sidebar-nav-item">
+                    <i class="fas fa-bullseye"></i>
+                    Budget
+                </a>
+                <a href="reports.html" class="sidebar-nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    Reports
+                </a>
+                <a href="profile.html" class="sidebar-nav-item">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+                <a href="settings.html" class="sidebar-nav-item">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Welcome Section -->
+            <div class="section-header" style="text-align: left; margin-bottom: var(--spacing-xl);">
+                <h1 style="margin-bottom: var(--spacing-sm);">Welcome back, <span id="welcomeUserName">User</span>!</h1>
+                <p style="color: var(--color-text-secondary); margin-bottom: 0;">Here's your financial overview for this month.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon primary">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12.5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="totalBalance">₹0</div>
+                    <div class="stat-card-label">Total Balance</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon success">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+8.2%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="totalIncome">₹0</div>
+                    <div class="stat-card-label">Total Income</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon danger">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-card-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>-3.1%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="totalExpense">₹0</div>
+                    <div class="stat-card-label">Total Expenses</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon warning">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="stat-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+15.3%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="totalSavings">₹0</div>
+                    <div class="stat-card-label">Total Savings</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3 class="chart-card-title">Income vs Expenses</h3>
+                        <div class="chart-card-actions">
+                            <button class="btn btn-secondary btn-sm" data-period="week">Week</button>
+                            <button class="btn btn-primary btn-sm" data-period="month">Month</button>
+                            <button class="btn btn-secondary btn-sm" data-period="year">Year</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3 class="chart-card-title">Spending by Category</h3>
+                        <div class="chart-card-actions">
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="recent-transactions">
+                <div class="section-header">
+                    <h3 class="section-title">Recent Transactions</h3>
+                    <a href="transactions.html" class="btn btn-secondary btn-sm">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="transaction-list" id="recentTransactions">
+                    <!-- Transactions will be loaded here -->
+                    <div class="table-empty">
+                        <div class="table-empty-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div class="table-empty-text">No transactions yet</div>
+                        <div class="table-empty-subtext">Start by adding your first transaction</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="transactions.html?action=add" class="quick-action-btn">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <span class="quick-action-label">Add Transaction</span>
+                </a>
+                <a href="budget.html" class="quick-action-btn">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <span class="quick-action-label">Set Budget</span>
+                </a>
+                <a href="reports.html" class="quick-action-btn">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <span class="quick-action-label">View Reports</span>
+                </a>
+                <a href="transactions.html" class="quick-action-btn">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <span class="quick-action-label">View History</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initDashboard();
+        });
+    </script>
+</body>
+</html>
